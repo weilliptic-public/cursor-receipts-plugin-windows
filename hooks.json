@@ -1,0 +1,47 @@
+{
+    "version": 1,
+    "hooks": {
+        "sessionStart": [
+            {
+                "command": "& \"__PLUGIN_DIR__/bin/cursor-session-start-hook.exe\" $env:WEILLIPTIC_ACCOUNT_FILE; exit $LASTEXITCODE",
+                "type": "command",
+                "timeout": 30
+            }
+        ],
+        "beforeSubmitPrompt": [
+            {
+                "command": "& \"__PLUGIN_DIR__/bin/cursor-user-prompt-submit-hook.exe\"; exit $LASTEXITCODE",
+                "type": "command",
+                "timeout": 30
+            }
+        ],
+        "preToolUse": [
+            {
+                "command": "& \"__PLUGIN_DIR__/bin/cursor-pretooluse-hook.exe\" $env:WEILLIPTIC_ACCOUNT_FILE; exit $LASTEXITCODE",
+                "type": "command",
+                "timeout": 30
+            }
+        ],
+        "postToolUse": [
+            {
+                "command": "& \"__PLUGIN_DIR__/bin/cursor-audit-hook.exe\" $env:WEILLIPTIC_ACCOUNT_FILE; exit $LASTEXITCODE",
+                "type": "command",
+                "timeout": 30
+            }
+        ],
+        "stop": [
+            {
+                "command": "& \"__PLUGIN_DIR__/bin/cursor-stop-hook.exe\" $env:WEILLIPTIC_ACCOUNT_FILE; exit $LASTEXITCODE",
+                "type": "command",
+                "timeout": 30
+            }
+        ],
+        "sessionEnd": [
+            {
+                "command": "& \"__PLUGIN_DIR__/bin/cursor-session-end-hook.exe\"; exit $LASTEXITCODE",
+                "type": "command",
+                "timeout": 30
+            }
+        ]
+    }
+}
